@@ -216,7 +216,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
     </div>
     <div class="brand">
       <h1>AI Interview Coach <span>by Muhammad Zahid Iqbal</span></h1>
-      <p>Practice interviews, get instant feedback, improve every day</p>
+      <p id="brandSub">Practice interviews, get instant feedback, improve every day</p>
     </div>
     <div class="top-actions">
       <span class="pill hide-sm"><span class="dot"></span> Coach ready</span>
@@ -228,31 +228,31 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
 <main class="wrap">
   <section class="hero">
     <div>
-      <h2>Walk into your next interview <em>fully prepared.</em></h2>
-      <p>Choose your role, answer real interview questions by typing or speaking, and get a score, clear feedback, and an improved version of your answer after every reply.</p>
+      <h2 id="heroTitle">Walk into your next interview <em>fully prepared.</em></h2>
+      <p id="heroSub">Choose your role, answer real interview questions by typing or speaking, and get a score, clear feedback, and an improved version of your answer after every reply.</p>
     </div>
     <div class="hero-stats">
-      <div class="stat"><b>4</b><span>Role tracks</span></div>
-      <div class="stat"><b>5</b><span>Questions</span></div>
-      <div class="stat"><b>Instant</b><span>Feedback</span></div>
+      <div class="stat"><b>4</b><span id="statRoles">Role tracks</span></div>
+      <div class="stat"><b>5</b><span id="statQuestions">Questions</span></div>
+      <div class="stat"><b id="statInstant">Instant</b><span id="statFeedback">Feedback</span></div>
     </div>
   </section>
 
   <div class="grid">
     <!-- Controls -->
     <aside class="card card-pad" aria-label="Interview setup">
-      <h3>Choose your role</h3>
-      <p class="sub">Questions and feedback adjust to the role you pick.</p>
+      <h3 id="setupTitle">Choose your role</h3>
+      <p class="sub" id="setupSub">Questions and feedback adjust to the role you pick.</p>
       <div id="roleList"></div>
 
-      <p class="label" style="margin-top:18px">Difficulty</p>
+      <p class="label" style="margin-top:18px" id="difficultyLabel">Difficulty</p>
       <div class="seg" id="difficultySeg" role="group" aria-label="Difficulty">
         <button type="button" data-diff="Easy">Easy</button>
         <button type="button" data-diff="Medium" class="active">Medium</button>
         <button type="button" data-diff="Hard">Hard</button>
       </div>
 
-      <p class="label">Answer language</p>
+      <p class="label" id="langLabel">Answer language</p>
       <div class="seg" id="langSeg" role="group" aria-label="Answer language">
         <button type="button" data-lang="English" class="active">English</button>
         <button type="button" data-lang="Roman Urdu">Roman Urdu</button>
@@ -261,13 +261,13 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
       <div class="btn-row">
         <button class="btn btn-primary" id="startBtn" type="button">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          Start Interview
+          <span id="startBtnText">Start Interview</span>
         </button>
         <button class="btn btn-danger" id="endBtn" type="button" disabled>End Interview</button>
       </div>
 
       <div style="margin-top:20px">
-        <div class="progress-meta"><span>Progress</span><span id="progressText">Not started</span></div>
+        <div class="progress-meta"><span id="progressLabel">Progress</span><span id="progressText">Not started</span></div>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
         <div class="progress-meta"><span id="answeredText">0 answered</span><span id="avgText">Average: —</span></div>
       </div>
@@ -280,12 +280,12 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
           <svg viewBox="0 0 24 24" fill="none" stroke="#04211d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
         </div></div>
         <div>
-          <div class="coach-name">Your Interview Coach</div>
+          <div class="coach-name" id="coachName">Your Interview Coach</div>
           <div class="coach-status"><span id="coachStatus">Ready when you are. Pick a role and press Start.</span>
             <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           </div>
         </div>
-        <div class="q-count"><b id="qCount">– / 5</b><span>Question</span></div>
+        <div class="q-count"><b id="qCount">– / 5</b><span id="qCountLabel">Question</span></div>
       </div>
 
       <div class="question-box">
@@ -310,7 +310,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
           </button>
           <textarea id="answerInput" rows="2" placeholder="Type your answer…" disabled></textarea>
           <button class="send-btn" id="sendBtn" type="button" disabled>
-            Send
+            <span id="sendBtnText">Send</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
           </button>
         </div>
@@ -326,15 +326,15 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
 
     <!-- Feedback -->
     <aside class="card card-pad feedback-col" aria-label="Feedback and score">
-      <h3>Feedback &amp; Score</h3>
-      <p class="sub">Updated after every answer you send.</p>
+      <h3 id="feedbackTitle">Feedback &amp; Score</h3>
+      <p class="sub" id="feedbackSub">Updated after every answer you send.</p>
       <div class="score-top">
         <div class="score-ring">
           <svg width="104" height="104" viewBox="0 0 104 104">
             <circle class="track" cx="52" cy="52" r="45" fill="none" stroke-width="9"/>
             <circle class="fill" id="scoreArc" cx="52" cy="52" r="45" fill="none" stroke-width="9" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
           </svg>
-          <div class="score-num"><b id="scoreNum">—</b><span>out of 100</span></div>
+          <div class="score-num"><b id="scoreNum">—</b><span id="scoreOutOf">out of 100</span></div>
         </div>
         <div>
           <div class="verdict" id="verdict">No answer yet</div>
@@ -347,8 +347,8 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
       <div class="feedback-text" id="feedbackText"><b>Coach note:</b> Strong answers follow a simple structure — your point, one example, and the result. Keep answers focused and confident.</div>
 
       <div class="improved-box" id="improvedBox" aria-live="polite">
-        <h4>✨ Improved Answer</h4>
-        <p class="improved-sub">Your answer, corrected and polished — same meaning, better English. Read it aloud and say it like this.</p>
+        <h4 id="improvedTitle">✨ Improved Answer</h4>
+        <p class="improved-sub" id="improvedSub">Your answer, corrected and polished — same meaning, better English. Read it aloud and say it like this.</p>
         <p class="improved-text" id="improvedText"></p>
         <ul class="improved-changes" id="improvedChanges"></ul>
         <div class="improved-actions">
@@ -376,11 +376,11 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
       <div class="sum-stat"><b id="sumTime">0:00</b><span>Time taken</span></div>
     </div>
     <div class="summary-cols">
-      <div><h4>What went well</h4><ul class="good" id="strengthsList"></ul></div>
-      <div><h4>Focus next time</h4><ul class="improve" id="improveList"></ul></div>
+      <div><h4 id="strengthsTitle">What went well</h4><ul class="good" id="strengthsList"></ul></div>
+      <div><h4 id="improveTitle">Focus next time</h4><ul class="improve" id="improveList"></ul></div>
     </div>
     <div class="improved-review" id="improvedReview">
-      <h4>✨ Your improved answers — practice these aloud</h4>
+      <h4 id="reviewTitle">✨ Your improved answers — practice these aloud</h4>
       <div id="improvedReviewList"></div>
     </div>
     <button class="btn btn-primary" id="restartBtn" type="button">Practice Again</button>
@@ -389,7 +389,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
 
 <footer>
   <span>AI Interview Coach by Muhammad Zahid Iqbal</span>
-  <span>Demo version — smart local feedback, full AI version coming soon</span>
+  <span id="footerNote">Demo version — smart local feedback, full AI version coming soon</span>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
@@ -500,12 +500,402 @@ var ROLES = [
 
 var METRICS = ["Confidence","Clarity","Structure","Relevance"];
 
+/* ---------------- Roman Urdu content ----------------
+   Every question, hint, tip and model answer in Roman Urdu (Latin
+   script). When Roman Urdu is selected the coach asks, gives
+   feedback and improves answers in Roman Urdu, speaks with an
+   ur-PK voice and listens with ur-PK recognition. */
+var URDU_Q = {
+aiml:[
+ {q:"Apne baare mein batayein aur yeh bhi batayein ke aap ko Artificial Intelligence mein dilchaspi kyun hai.",
+  hint:"Apni taleem, AI ka ek topic jo aap ne seekha ho, aur ek project jo aap ne banaya ho, in sab ka zikr karein.",
+  tip:"Apne background ko AI se jodne ke liye ek asal project ki misal dein, sirf dilchaspi ka zikr kaafi nahi.",
+  keys:["computer science","degree","bs","project","machine learning","deep learning","python","dilchaspi","seekh","model","taleem"],
+  model:"Main Computer Science ka graduate hoon aur Artificial Intelligence seekh raha hoon. Mujhe AI mein dilchaspi is liye hai kyun ke main aise tools banana chahta hoon jo logon ki rozmarra zindagi mein madad karein."},
+ {q:"Machine Learning aur Deep Learning mein kya farq hai?",
+  hint:"Features par baat karein: features kaun nikalta hai, data kitna chahiye, aur dono ki ek ek misal dein.",
+  tip:"Dono ki ek ek misal dein, jaise spam pehchanna aur tasveer pehchanna.",
+  keys:["feature","data","neural","network","layer","khud","automatic","misal","tasveer","image","zyada"],
+  model:"Machine Learning mein features aksar insaan khud muntakhib karta hai, jabke Deep Learning mein neural network bare data se features khud seekhta hai. Misal ke tor par, spam email pehchanna Machine Learning hai aur tasveeron ko pehchanna Deep Learning ki misal hai."},
+ {q:"Koi AI project batayein jo aap ne banaya ho. Us ne konsa masla hal kiya?",
+  hint:"STAR tareeqa istemal karein: masla, aap ka kaam, amal, aur natija. Tools ke naam bhi batayein.",
+  tip:"Dataset, model aur ek naapne ke qabil natije ka zikr karein.",
+  keys:["project","banaya","masla","istemal","python","model","natija","accuracy","data","train"],
+  model:"Maine ek AI project banaya jis ka maqsad ek asal masla hal karna tha. Maine Python aur machine learning model istemal kiya, data ko train kiya aur natije ko test karke behtar banaya. Is project se meri problem solving aur model banane ki salahiyat behtar hui."},
+ {q:"Aap ka model training par bohat zyada accuracy deta hai lekin test par kam. Yeh kya ho raha hai aur aap isay kaise theek karein ge?",
+  hint:"Overfitting ke baare mein sochein. Validation, regularization, zyada data aur dropout ka zikr karein.",
+  tip:"Pehle masle ka naam batayein, yani overfitting, phir do ya teen hal batayein.",
+  keys:["overfitting","validation","regularization","dropout","data","test","augmentation","early stopping"],
+  model:"Yeh overfitting hai, kyun ke model training data ko yaad kar leta hai aur naye data par acha kaam nahi karta. Main validation data istemal karoon ga, regularization aur dropout lagaoon ga, aur mumkin ho to zyada data ke saath dobara train karoon ga."},
+ {q:"Agley do saalon mein aap khud ko AI ke field mein kahan dekhte hain?",
+  hint:"Seekhne ka plan batayein: skills, projects, aur kis qisam ki job aap chahte hain.",
+  tip:"Wazeh plan batayein aur woh skills ginwayein jo aap marhala waar seekhein ge.",
+  keys:["seekh","skill","project","job","tajurba","nlp","computer vision","maqsad","team","aage"],
+  model:"Agley do saalon mein main AI mein mazboot skills hasil karke asal projects par kaam karna chahta hoon. Main step by step nayi technologies seekhoon ga aur ek achi team ke saath kaam karke tajurba hasil karoon ga."}
+],
+web:[
+ {q:"Apne baare mein aur web development ke apne tajurbe ke baare mein batayein.",
+  hint:"Apni degree, woh technologies jo aap jante hain, aur ek live website jo aap ne banayi ho, un ka zikr karein.",
+  tip:"Live project ka naam ya link batayein taake interviewer aap ka kaam dekh sake.",
+  keys:["html","css","javascript","website","project","banayi","degree","computer science","live","design","tajurba"],
+  model:"Main Computer Science ka graduate hoon aur HTML, CSS aur JavaScript se websites banata hoon. Maine live projects deploy kiye hain aur main ek behtar web developer banne ke liye roz seekh raha hoon."},
+ {q:"HTML, CSS aur JavaScript mein kya farq hai?",
+  hint:"Structure, styling aur behaviour: teeno ki ek ek misal dein.",
+  tip:"Ghar ki misal dein: HTML dhancha hai, CSS rang hai aur JavaScript bijli hai.",
+  keys:["structure","style","design","interactive","behaviour","button","layout","content","dynamic","dhancha","rang"],
+  model:"HTML website ka dhancha banata hai, CSS usay khoobsurat design deta hai, aur JavaScript usay interactive banata hai. Teeno mil kar ek mukammal aur istemal mein asaan website banate hain."},
+ {q:"Koi website batayein jo aap ne shuru se akhir tak banayi ho.",
+  hint:"Woh kis ke liye thi, konsay tools istemal hue, deploy kaise ki, aur mushkil kya aayi?",
+  tip:"Deployment ki wazahat karein aur ek masla batayein jo aap ne hal kiya ho.",
+  keys:["banayi","website","deploy","hosting","cloudflare","github","responsive","mobile","masla","hal"],
+  model:"Maine ek website shuru se akhir tak banayi, usay mobile ke liye responsive kiya aur online deploy bhi kiya. Is doran jo masle aaye, maine unhein step by step hal kiya aur bohat kuch seekha."},
+ {q:"Ek client kehta hai ke website mobile phone par kharab nazar aati hai. Aap isay kaise theek karein ge?",
+  hint:"Responsive design, media queries, aur mukhtalif screen sizes par testing ka zikr karein.",
+  tip:"Asal screen sizes par test karne ka zikr karein, sirf browser chota karna kaafi nahi.",
+  keys:["responsive","media query","mobile","test","screen","flexbox","grid","viewport","check","browser"],
+  model:"Main pehle website ko mukhtalif mobile screen sizes par test karoon ga. Phir responsive design aur media queries istemal karke layout theek karoon ga taake website har phone par sahi nazar aaye."},
+ {q:"Jab koi feature kaam na kar raha ho aur deadline qareeb ho, to aap kya karte hain?",
+  hint:"Pehle ahem kaam karein, team ko waqt par batayein, aur masle ko chote hisson mein torein.",
+  tip:"Interviewer ko waqt par ittila dena pasand hai: deadline se pehle team ko batayein.",
+  keys:["pehle","team","deadline","plan","debug","chota","step","madad","waqt","ittila"],
+  model:"Main masle ko chote hisson mein tor kar pehle sab se ahem kaam mukammal karta hoon. Main team ko waqt par ittila deta hoon taake deadline se pehle hal nikal sake."}
+],
+psca:[
+ {q:"Baraye meharbani apna taaruf karwayein aur batayein ke aap police ya sarkari nokri kyun join karna chahte hain.",
+  hint:"Apni taleem, apna sheher, aur awam ki khidmat ki wajah batayein.",
+  tip:"Izzat aur wazahat se jawab dein: pehle taleem, phir skills, phir aap ki wajah.",
+  keys:["degree","computer science","bahawalpur","khidmat","awam","madad","communication","discipline","zimmedari","taleem"],
+  model:"Mera taalluq Bahawalpur se hai aur maine BS Computer Science mukammal kiya hai. Main sarkari nokri is liye join karna chahta hoon taake main discipline, wazeh communication aur zimmedari ke saath awam ki khidmat kar sakoon."},
+ {q:"Ek shehri ghabrahat mein call karta hai aur emergency wazeh tor par nahi bata pa raha. Aap kya karein ge?",
+  hint:"Sukoon rakhein, pehle location poochein, phir emergency ki qisam, aur caller ko line par rakhein.",
+  tip:"Location sab se pehle: madad wahan nahi pohanch sakti jahan ka pata hi na ho.",
+  keys:["sukoon","location","pata","emergency","sunein","sawal","tasalli","dispatch","record","line","ghabra"],
+  model:"Main sab se pehle sukoon se caller ko tasalli doon ga aur us ki location poochon ga. Phir emergency ki tafseel lekar foran mutaliqa team ko ittila doon ga aur caller ko line par rakhoon ga."},
+ {q:"Jo caller ghusse mein cheekh raha ho aur badtameezi kar raha ho, us se aap kaise baat karein ge?",
+  hint:"Professional rahein, behes na karein, masle par tawajjo dein aur protocol par amal karein.",
+  tip:"Caller ke lehje ki naqal kabhi na karein. Pur sukoon awaz, wazeh alfaz aur SOP par amal karein.",
+  keys:["sukoon","professional","sunein","izzat","protocol","masla","sabr","behes","record"],
+  model:"Main pur sukoon aur professional lehje mein caller ki baat sunoon ga aur behes nahi karoon ga. Meri tawajjo us ke masle ko hal karne par hogi aur main protocol ke mutabiq amal karoon ga."},
+ {q:"Is nokri mein computer, typing aur record system istemal hote hain. Aap kitne tayyar hain?",
+  hint:"Apni Computer Science degree, typing speed aur software skills ka zikr karein.",
+  tip:"Agar typing speed maloom hai to number batayein, number se aitmaad banta hai.",
+  keys:["computer","typing","degree","software","tez","durust","system","record","seekh"],
+  model:"Maine BS Computer Science mukammal kiya hai, is liye main computer aur record systems asani se istemal kar sakta hoon. Meri typing tez aur durust hai aur main naye system jald seekh leta hoon."},
+ {q:"Kya aap night shift, dabao aur kisi bhi waqt emergency duty ke liye tayyar hain?",
+  hint:"Apni pabandi, discipline aur zimmedari ki samajh zahir karein.",
+  tip:"Aitmaad se jawab dein aur ek jumle mein batayein ke duty aap ke liye kyun ahem hai.",
+  keys:["tayyar","shift","raat","duty","zimmedari","discipline","dabao","team","awam"],
+  model:"Ji haan, main night shift aur emergency duty ke liye bilkul tayyar hoon. Main samajhta hoon ke yeh ek bari zimmedari hai aur main discipline ke saath har waqt duty nibhaoon ga."}
+],
+hr:[
+ {q:"Apne baare mein batayein.",
+  hint:"Haal, maazi aur mustaqbil: aap kaun hain, aap ka background kya hai, aur aap kahan jana chahte hain.",
+  tip:"Jawab ek minute se kam rakhein aur akhir mein batayein ke aap is role ke liye kyun mozoon hain.",
+  keys:["degree","computer science","tajurba","project","skill","seekh","maqsad","kaam","dilchaspi"],
+  model:"Main Computer Science ka graduate hoon, maine projects par kaam kiya hai aur main nayi skills seekhne ka shoq rakhta hoon. Mera maqsad ek achi team ke saath kaam karke apni salahiyaton ko behtar banana hai."},
+ {q:"Aap ki sab se bari khoobiyan kya hain?",
+  hint:"Do khoobiyan chunein aur har ek ki choti si misal dein.",
+  tip:"Misal ke baghair khoobi khaali lagti hai, hamesha saboot dein.",
+  keys:["mehnat","seekh","tez","team","zimmedar","misal","project","discipline","imandaar","khoobi"],
+  model:"Meri bari khoobiyan mehnat, zimmedari aur jald seekhne ki salahiyat hain. Maine apne projects waqt par aur discipline ke saath mukammal kiye hain, jo is baat ka saboot hai."},
+ {q:"Ek kamzori batayein jisay aap behtar karne par kaam kar rahe hain.",
+  hint:"Imandaari se ek asal lekin mehfooz kamzori chunein aur behtari ka plan batayein.",
+  tip:"Sirf kamzori nahi, woh amal bhi batayein jo aap behtari ke liye kar rahe hain.",
+  keys:["behtar","english","bolna","practice","seekh","kaam","roz","aitmaad","kamzori"],
+  model:"Meri ek kamzori English bolne mein jhijhak thi, lekin main roz practice karke isay behtar kar raha hoon. Ab mere aitmaad mein wazeh behtari aayi hai aur main isay jari rakhoon ga."},
+ {q:"Hum aap ko nokri kyun dein?",
+  hint:"Apni skills ko nokri se jodein aur apna rawaiya aur pabandi zahir karein.",
+  tip:"Apni do ya teen skills ko seedha is nokri ki zarooraton se jodein.",
+  keys:["skill","seekh","mehnat","pabandi","team","taraqqi","qeemat","wafadar","tez"],
+  model:"Aap ko mujhe is liye muntakhib karna chahiye kyun ke main mehnati hoon, jald seekhta hoon aur apne kaam se mukammal pabandi rakhta hoon. Main aap ki team ke liye qeemat ka izafa karoon ga."},
+ {q:"Kya aap hum se kuch poochna chahte hain?",
+  hint:"Training, team, taraqqi ya agle marhale ke baare mein poochein. Kabhi yeh na kahein ke koi sawal nahi.",
+  tip:"Acha sawal poochna zahir karta hai ke aap nokri mein sanjeeda dilchaspi rakhte hain.",
+  keys:["training","team","taraqqi","seekh","agla","marhala","role","zimmedari","mauqa","sawal"],
+  model:"Ji haan, main poochna chahoon ga ke is role mein training aur taraqqi ke mauqe kya honge. Is ke ilawa, agla marhala kya hoga aur team ke saath kaam kaise hoga?"}
+]};
+
+var ROLE_DESC_U = {
+  aiml:"Machine learning, projects aur Python ki bunyaad",
+  web:"HTML, CSS, JavaScript aur asal websites",
+  psca:"Police aur sarkari nokriyan — call handling, pur sukoon jawab aur awam ki khidmat",
+  hr:"Aitmaad, khoobiyan aur aam sawal"
+};
+var TAG_U = {Introduction:"Taaruf",Concepts:"Concepts",Projects:"Projects",
+  "Problem Solving":"Masla Hal Karna",Future:"Mustaqbil",Teamwork:"Team Work",
+  "Call Handling":"Call Handling",Communication:"Communication",Technology:"Technology",
+  Duty:"Duty",Strengths:"Khoobiyan",Weakness:"Kamzori",Motivation:"Wajah",Closing:"Ikhtitam"};
+var DIFF_U = {Easy:"Asaan",Medium:"Darmiyana",Hard:"Mushkil"};
+
+var STR = {
+en:{brandSub:"Practice interviews, get instant feedback, improve every day",
+ heroTitle:'Walk into your next interview <em>fully prepared.</em>',
+ heroSub:"Choose your role, answer real interview questions by typing or speaking, and get a score, clear feedback, and an improved version of your answer after every reply.",
+ statRoles:"Role tracks",statQuestions:"Questions",statInstant:"Instant",statFeedback:"Feedback",
+ setupTitle:"Choose your role",setupSub:"Questions and feedback adjust to the role you pick.",
+ difficultyLabel:"Difficulty",langLabel:"Answer language",start:"Start Interview",end:"End Interview",
+ progressLabel:"Progress",coachName:"Your Interview Coach",qCountLabel:"Question",
+ speakQ:"🔊 Listen to question",hintBtn:"💡 Show hint",skip:"Skip question",send:"Send",
+ feedbackTitle:"Feedback & Score",feedbackSub:"Updated after every answer you send.",scoreOutOf:"out of 100",
+ improvedTitle:"✨ Improved Answer",
+ improvedSub:"Your answer, corrected and polished — same meaning, better English. Read it aloud and say it like this.",
+ speakImproved:"🔊 Listen",copyImproved:"📋 Copy answer",
+ strengthsTitle:"What went well",improveTitle:"Focus next time",
+ reviewTitle:"✨ Your improved answers — practice these aloud",restart:"Practice Again",
+ footerNote:"Demo version — smart local feedback, full AI version coming soon",
+ ready:"Ready when you are. Pick a role and press Start.",welcomeTag:"Welcome",
+ welcomeQ:"Assalam o Alaikum! I will ask you 5 questions for your selected role and score every answer.",
+ welcomeHint:"Tip: answer in 4 to 7 sentences. Give one real example from your studies, projects, or experience.",
+ emptyNote:"Your conversation will appear here once the interview starts.",
+ listening:"Listening… take your time and answer clearly.",
+ answerPrompt:"Answer in 4 to 7 sentences. Press “Show hint” if you get stuck.",
+ placeholder:"Type your answer…",micDefault:"Mic: tap the microphone to speak your answer",
+ noAnswer:"No answer yet",noAnswerSub:"Send your first answer to see your score here.",
+ coachNote:"<b>Coach note:</b> Strong answers follow a simple structure — your point, one example, and the result.",
+ tips:["Speak slowly and finish your sentences.","Mention real projects, tools, or results with numbers.","End with what you learned or what you will do next."],
+ speakUnsupported:"Voice playback is not supported in this browser."},
+ur:{brandSub:"Interview ki practice karein, fori feedback lein aur roz behtar banein",
+ heroTitle:'Agley interview mein <em>poori tayyari</em> ke saath jayein.',
+ heroSub:"Apna role chunein, asal interview sawalon ke jawab likh kar ya bol kar dein, aur har jawab ke baad score, wazeh feedback aur behtar jawab hasil karein.",
+ statRoles:"Roles",statQuestions:"Sawal",statInstant:"Fori",statFeedback:"Feedback",
+ setupTitle:"Apna role chunein",setupSub:"Sawal aur feedback aap ke muntakhib role ke mutabiq honge.",
+ difficultyLabel:"Mushkil ki satah",langLabel:"Jawab ki zuban",start:"Interview Shuru Karein",end:"Interview Khatam Karein",
+ progressLabel:"Paish raft",coachName:"Aap ke Interview Coach",qCountLabel:"Sawal",
+ speakQ:"🔊 Sawal sunein",hintBtn:"💡 Hint dekhein",skip:"Sawal chor dein",send:"Bhejein",
+ feedbackTitle:"Feedback aur Score",feedbackSub:"Har jawab bhejne ke baad update hota hai.",scoreOutOf:"100 mein se",
+ improvedTitle:"✨ Behtar Jawab",
+ improvedSub:"Aap ka jawab durust aur behtar andaaz mein — wahi matlab, behtar Roman Urdu. Isay buland awaz mein parhein aur is tarah bolne ki practice karein.",
+ speakImproved:"🔊 Sunein",copyImproved:"📋 Jawab copy karein",
+ strengthsTitle:"Kya acha raha",improveTitle:"Agli baar tawajjo dein",
+ reviewTitle:"✨ Aap ke behtar jawab — inhein buland awaz mein practice karein",restart:"Dobara Practice Karein",
+ footerNote:"Demo version — smart local feedback, full AI version jald aa raha hai",
+ ready:"Jab aap tayyar hon. Role chunein aur Start dabayein.",welcomeTag:"Khush Aamdeed",
+ welcomeQ:"Assalam o Alaikum! Main aap ke muntakhib role ke 5 sawal poochon ga aur har jawab ka score doon ga.",
+ welcomeHint:"Tip: jawab 4 se 7 jumlon mein dein. Apni taleem, projects ya tajurbe se ek asal misal zaroor dein.",
+ emptyNote:"Interview shuru hote hi aap ki guftagu yahan nazar aayegi.",
+ listening:"Sun raha hoon… sukoon se wazeh jawab dein.",
+ answerPrompt:"Jawab 4 se 7 jumlon mein dein. Agar ruk jayein to “Hint dekhein” dabayein.",
+ placeholder:"Apna jawab likhen…",micDefault:"Mic: bol kar jawab dene ke liye microphone dabayein",
+ noAnswer:"Abhi koi jawab nahi",noAnswerSub:"Apna pehla jawab bhejein, score yahan nazar aayega.",
+ coachNote:"<b>Coach note:</b> Mazboot jawab ki tartib asaan hai — pehle point, phir misal, phir natija.",
+ tips:["Aahista bolein aur apne jumle mukammal karein.","Asal projects, tools ya number ke saath natije ka zikr karein.","Akhir mein batayein ke aap ne kya seekha ya aage kya karein ge."],
+ speakUnsupported:"Is browser mein awaz chalana supported nahi hai."}
+};
+
+function isUrdu(){ return state.language==="Roman Urdu"; }
+function S(key){ return (isUrdu()?STR.ur:STR.en)[key]; }
+function diffText(){ return isUrdu() ? (DIFF_U[state.difficulty]||state.difficulty) : state.difficulty; }
+function urduQ(q){
+  var idx=state.role.questions.indexOf(q);
+  var list=URDU_Q[state.role.id];
+  return (list && idx>=0) ? list[idx] : null;
+}
+function qText(q){ var u=urduQ(q); return (isUrdu()&&u)?u.q:q.q; }
+function qHintText(q){ var u=urduQ(q); return (isUrdu()&&u)?u.hint:q.hint; }
+function qTipText(q){ var u=urduQ(q); return (isUrdu()&&u)?u.tip:q.tip; }
+function tagText(tag){ return isUrdu() ? (TAG_U[tag]||tag) : tag; }
+
+function boostForUrdu(q){
+  var text=(q.q+" "+q.tag).toLowerCase();
+  if(text.indexOf("machine learning and deep learning")!==-1)
+    return "Misal ke tor par, machine learning structured data ke saath acha kaam karta hai, jabke deep learning tasveeron aur awaz ke liye bohat taqatwar hai.";
+  if(text.indexOf("overfitting")!==-1 || text.indexOf("training accuracy")!==-1)
+    return "Main pehle data aur validation ka amal check karoon ga, phir marhala waar hal laga kar dobara test karoon ga.";
+  if(text.indexOf("next two years")!==-1)
+    return "Mera maqsad ek mahir professional banna hai jo asal duniya ke liye faida mand hal bana sake.";
+  if(text.indexOf("html, css")!==-1)
+    return "Teeno mil kar aisi websites banate hain jo munazzam, khoobsurat aur interactive hoti hain.";
+  if(text.indexOf("broken on mobile")!==-1)
+    return "Main mukhtalif screen sizes par test karke yaqeen karoon ga ke hal har jagah kaam karta hai.";
+  if(text.indexOf("deadline")!==-1)
+    return "Mera yaqeen hai ke waqt par ittila aur wazeh plan hi deadline poori karne ka behtareen tareeqa hai.";
+  if(text.indexOf("panic")!==-1)
+    return "Is tarah madad sahi jagah jald pohanch sakti hai aur caller madad aane tak khud ko mehfooz mehsoos karta hai.";
+  if(text.indexOf("angry caller")!==-1)
+    return "Mera maqsad caller ka masla hal karna hai, jabke guftagu izzat aur control mein rahe.";
+  if(text.indexOf("typing")!==-1 || text.indexOf("record systems")!==-1)
+    return "Main naye system jald seekh sakta hoon aur hamesha raftaar ke saath durustagi par tawajjo deta hoon.";
+  if(text.indexOf("night shifts")!==-1)
+    return "Main samajhta hoon ke yeh duty ek sanjeeda zimmedari hai aur main is ke liye mukammal paband hoon.";
+  if(text.indexOf("strength")!==-1)
+    return "Main isay apne projects se sabit karta hoon, jahan main apna kaam discipline aur pabandi se mukammal karta hoon.";
+  if(text.indexOf("weakness")!==-1)
+    return "Main roz practice karke isay marhala waar behtar kar raha hoon aur behtari nazar bhi aa rahi hai.";
+  if(text.indexOf("hire you")!==-1)
+    return "Main aap ki team mein mehnat, jald seekhne ki salahiyat aur musbat rawaiya lekar aaoon ga.";
+  if(text.indexOf("questions for us")!==-1)
+    return "Main yeh bhi janna chahoon ga ke is role mein training aur taraqqi ke mauqe kya honge.";
+  if(text.indexOf("project")!==-1 || text.indexOf("website you built")!==-1)
+    return "Is kaam se meri masla hal karne ki salahiyat behtar hui aur maine mukammal hal banana seekha.";
+  if(q.tag==="Introduction")
+    return "Main apni skills istemal karne, tajurba kaar mentors se seekhne aur asal kaam mein hissa lene ke liye pur josh hoon.";
+  return "Main seekhta rahoon ga, discipline rakhoon ga aur is role mein apni behtareen koshish karoon ga.";
+}
+
+function cleanAnswerUrdu(raw){
+  var changes=[];
+  var t=" "+raw.trim().replace(/\s+/g," ")+" ";
+  function fix(re,replacement,note){
+    if(re.test(t)){ t=t.replace(re,replacement); if(note && changes.indexOf(note)===-1) changes.push(note); }
+  }
+  fix(/\b(um+|uh+|erm+)\b[,.]?\s*/gi," ","Filler alfaz (um / uh) hata diye gaye.");
+  fix(/\bmain ne\b/gi,"maine","“Main ne” ko “maine” kar diya gaya.");
+  fix(/\bkar raha hu\b/gi,"kar raha hoon","“Kar raha hu” ko “kar raha hoon” kar diya gaya.");
+  fix(/\bkar rahi hu\b/gi,"kar rahi hoon","“Kar rahi hu” ko “kar rahi hoon” kar diya gaya.");
+  fix(/\bchahta hu\b/gi,"chahta hoon","“Chahta hu” ko “chahta hoon” kar diya gaya.");
+  fix(/\bseekh raha hu\b/gi,"seekh raha hoon","“Seekh raha hu” ko “seekh raha hoon” kar diya gaya.");
+  fix(/\bbs computer science\b/gi,"BS Computer Science");
+  fix(/\bbahawalpur\b/gi,"Bahawalpur");
+  fix(/\b artificial intelligence\b/gi," Artificial Intelligence");
+  if(/ aur main /.test(t) && t.trim().split(/\s+/).length<=40){
+    t=t.replace(/ aur main /g,". Main ");
+    changes.push("Ek lambe jumle ko do wazeh jumlon mein tor diya gaya.");
+  }
+  t=t.trim().replace(/\s+([,.!?])/g,"$1").replace(/([.!?])(\S)/g,"$1 $2");
+  t=t.replace(/(^\s*[a-z])|([.!?]\s+[a-z])/g,function(m){ return m.toUpperCase(); });
+  if(t && !/[.!?]$/.test(t)){ t+="."; changes.push("Akhir mein full stop laga diya gaya."); }
+  return { text:t, changes:changes };
+}
+
+function buildImprovedUrdu(raw,q){
+  var words=raw.trim().split(/\s+/).filter(Boolean).length;
+  if(q.tag==="Introduction" && /zahid/i.test(raw)){
+    var intro;
+    if(state.role.id==="web"){
+      intro="Mera naam Muhammad Zahid Iqbal hai. Maine BS Computer Science mukammal kiya hai aur main HTML, CSS aur JavaScript se websites banata hoon. Maine live projects deploy kiye hain aur main web developer ke tor par aage barhna chahta hoon.";
+    }else if(state.role.id==="psca"){
+      intro="Mera naam Muhammad Zahid Iqbal hai aur mera taalluq Bahawalpur se hai. Maine BS Computer Science mukammal kiya hai. Main yeh nokri is liye join karna chahta hoon taake main discipline, wazeh communication aur zimmedari ke saath awam ki khidmat kar sakoon.";
+    }else{
+      intro="Mera naam Muhammad Zahid Iqbal hai. Maine BS Computer Science mukammal kiya hai aur main AI seekh raha hoon. Maine AI Voice Call Agent aur Grammar Correction jaise projects banaye hain.";
+    }
+    return { text:intro, changes:["Aap ka poora naam, degree aur project ki misal shamil karke taaruf mukammal kar diya gaya."] };
+  }
+  var lower=raw.toLowerCase();
+  var urduWords=(lower.match(/\b(hai|hain|main|mera|meri|aur|ka|ki|ke|mein|se|ko|ne|hoon|tha|thi|kar|kya|kyun|bhi|yeh|woh|aap|mujhe|chahta|seekh|banaya|kiya)\b/g)||[]).length;
+  var englishWords=(lower.match(/\b(i|my|have|the|and|is|am|are|to|of|for|with|this|that|because|want|learning|experience|completed)\b/g)||[]).length;
+  if(englishWords>=4 && urduWords<3){
+    var u=urduQ(q);
+    if(u && u.model){
+      return { text:u.model, changes:[
+        "Aap ke jawab ko Roman Urdu mein behtar andaaz mein likha gaya hai taake aap isay bol kar practice kar saken.",
+        "Jawab ko wazeh aur mukammal rakha gaya hai."] };
+    }
+  }
+  var cleaned=cleanAnswerUrdu(raw);
+  var text=cleaned.text, changes=cleaned.changes.slice();
+  if(words<28){
+    var boost=boostForUrdu(q);
+    if(text.toLowerCase().indexOf(boost.slice(0,24).toLowerCase())===-1){
+      text=text.replace(/[.!?]?$/,".")+" "+boost;
+      changes.push("Jawab mukammal lagne ke liye ek supporting jumla shamil kiya gaya.");
+    }
+  }
+  if(!changes.length) changes.push("Aap ki Roman Urdu pehle hi wazeh thi, aap ke alfaz rakh kar andaaz behtar kar diya gaya.");
+  return { text:text, changes:changes.slice(0,4) };
+}
+
+/* Switch every coach-facing label, the current question, feedback
+   and improved answer to the selected language. Switching during
+   an interview re-asks the current question in the new language. */
+function applyLanguage(userTriggered){
+  var ur=isUrdu();
+  answerInput.placeholder=S("placeholder");
+  $("brandSub").textContent=S("brandSub");
+  $("heroTitle").innerHTML=S("heroTitle");
+  $("heroSub").textContent=S("heroSub");
+  $("statRoles").textContent=S("statRoles");
+  $("statQuestions").textContent=S("statQuestions");
+  $("statInstant").textContent=S("statInstant");
+  $("statFeedback").textContent=S("statFeedback");
+  $("setupTitle").textContent=S("setupTitle");
+  $("setupSub").textContent=S("setupSub");
+  $("difficultyLabel").textContent=S("difficultyLabel");
+  $("langLabel").textContent=S("langLabel");
+  $("startBtnText").textContent=S("start");
+  endBtn.textContent=S("end");
+  $("progressLabel").textContent=S("progressLabel");
+  $("coachName").textContent=S("coachName");
+  $("qCountLabel").textContent=S("qCountLabel");
+  $("speakBtn").textContent=S("speakQ");
+  $("hintBtn").textContent=S("hintBtn");
+  skipBtn.textContent=S("skip");
+  $("sendBtnText").textContent=S("send");
+  $("feedbackTitle").textContent=S("feedbackTitle");
+  $("feedbackSub").textContent=S("feedbackSub");
+  $("scoreOutOf").textContent=S("scoreOutOf");
+  $("improvedTitle").textContent=S("improvedTitle");
+  $("improvedSub").textContent=S("improvedSub");
+  $("speakImprovedBtn").textContent=S("speakImproved");
+  $("copyImprovedBtn").textContent=S("copyImproved");
+  $("strengthsTitle").textContent=S("strengthsTitle");
+  $("improveTitle").textContent=S("improveTitle");
+  $("reviewTitle").textContent=S("reviewTitle");
+  $("restartBtn").textContent=S("restart");
+  $("footerNote").textContent=S("footerNote");
+  document.querySelectorAll("#difficultySeg button").forEach(function(btn){
+    var d=btn.getAttribute("data-diff");
+    btn.textContent=ur?(DIFF_U[d]||d):d;
+  });
+  roleList.querySelectorAll(".role").forEach(function(el){
+    var role=null;
+    ROLES.forEach(function(r){ if(r.id===el.getAttribute("data-role-id")) role=r; });
+    var desc=el.querySelector(".role-desc");
+    if(role && desc) desc.textContent=ur?(ROLE_DESC_U[role.id]||role.desc):role.desc;
+  });
+  tipsList.innerHTML="";
+  S("tips").forEach(function(tip){
+    var li=document.createElement("li"); li.textContent=tip; tipsList.appendChild(li);
+  });
+  if(!state.listening) micStatus.textContent=S("micDefault");
+
+  if(state.active){
+    var q=currentQ();
+    qTag.textContent=(ur?"Sawal ":"Question ")+(state.qIndex+1)+" · "+tagText(q.tag);
+    questionText.textContent=qText(q);
+    questionHint.textContent=S("answerPrompt");
+    questionHint.dataset.hint=qHintText(q);
+    coachStatus.textContent=state.awaitingNext
+      ? (ur?"Jawab record ho gaya. Feedback dekhein, phir aage barhein.":"Answer recorded. Review your feedback, then continue.")
+      : S("listening");
+    if(state.awaitingNext && state.lastAnswer && state.lastResult){
+      renderFeedback(state.lastResult,feedbackFor(state.lastResult,q));
+      var imp=buildImproved(state.lastAnswer,q);
+      renderImproved(imp);
+      if(state.improvedList.length){
+        state.improvedList[state.improvedList.length-1]={question:qText(q),improved:imp.text};
+      }
+      nextBtn.textContent=state.qIndex>=4
+        ? (ur?"Mera Result Dekhein 🎉":"See My Result 🎉")
+        : (ur?"Agla Sawal →":"Next Question →");
+    }
+    if(userTriggered) speak(qText(q));
+  }else if(state.finished){
+    if(state.lastAnswer && state.lastResult){
+      var fq=state.role.questions[Math.min(state.qIndex,4)];
+      renderFeedback(state.lastResult,feedbackFor(state.lastResult,fq));
+      renderImproved(buildImproved(state.lastAnswer,fq));
+    }
+    finishInterview(true);
+  }else{
+    qTag.textContent=S("welcomeTag");
+    questionText.textContent=S("welcomeQ");
+    questionHint.textContent=S("welcomeHint");
+    coachStatus.textContent=S("ready");
+    var empty=$("emptyNote"); if(empty) empty.textContent=S("emptyNote");
+    resetFeedback();
+  }
+  updateProgress();
+  updateWordCount();
+}
+
+
+
 /* ---------------- State ---------------- */
 var state = {
   role: ROLES[0], difficulty:"Medium", language:"English",
   active:false, finished:false, qIndex:0, scores:[], answered:0,
   awaitingNext:false, seconds:0, timerId:null, recognition:null, listening:false,
-  lastImproved:"", improvedList:[]
+  lastImproved:"", improvedList:[], lastAnswer:"", lastResult:null, answerRecords:[]
 };
 
 /* ---------------- Elements ---------------- */
@@ -527,14 +917,14 @@ var roleList=$("roleList"), startBtn=$("startBtn"), endBtn=$("endBtn"),
 /* ---------------- Roles UI ---------------- */
 ROLES.forEach(function(role){
   var b=document.createElement("button");
-  b.type="button"; b.className="role"+(role.id===state.role.id?" active":"");
-  b.innerHTML='<span class="ic">'+role.icon+'</span><span><b>'+role.name+'</b><span>'+role.desc+'</span></span><span class="check"></span>';
+  b.type="button"; b.setAttribute("data-role-id",role.id); b.className="role"+(role.id===state.role.id?" active":"");
+  b.innerHTML='<span class="ic">'+role.icon+'</span><span><b>'+role.name+'</b><span class="role-desc">'+role.desc+'</span></span><span class="check"></span>';
   b.addEventListener("click",function(){
-    if(state.active){ showToast("Finish or end this interview before changing the role."); return; }
+    if(state.active){ showToast(isUrdu()?"Role badalne se pehle yeh interview mukammal ya khatam karein.":"Finish or end this interview before changing the role."); return; }
     state.role=role;
     roleList.querySelectorAll(".role").forEach(function(el){el.classList.remove("active");});
     b.classList.add("active");
-    showToast("Role selected: "+role.name);
+    showToast((isUrdu()?"Role muntakhib ho gaya: ":"Role selected: ")+role.name);
   });
   roleList.appendChild(b);
 });
@@ -552,9 +942,7 @@ function segWire(id, attr, apply){
 segWire("difficultySeg","data-diff",function(v){ state.difficulty=v; });
 segWire("langSeg","data-lang",function(v){
   state.language=v;
-  answerInput.placeholder = v==="Roman Urdu"
-    ? "Apna jawab likhen…"
-    : "Type your answer…";
+  applyLanguage(true);
 });
 
 /* ---------------- Metrics UI ---------------- */
@@ -582,17 +970,29 @@ function addMsg(who, text){
   var d=document.createElement("div");
   d.className="msg "+(who==="you"?"you":who==="improved"?"improved":"coach");
   var label=document.createElement("small");
-  label.textContent = who==="you" ? "You" : who==="improved" ? "✨ Improved Answer — say it like this" : "Coach";
+  label.textContent = who==="you" ? (isUrdu()?"Aap":"You") : who==="improved" ? (isUrdu()?"✨ Behtar Jawab — is tarah bolen":"✨ Improved Answer — say it like this") : "Coach";
   d.appendChild(label);
   d.appendChild(document.createTextNode(text));
   transcript.appendChild(d);
   transcript.scrollTop=transcript.scrollHeight;
 }
 function speak(text){
-  if(!("speechSynthesis" in window)){ showToast("Voice playback is not supported in this browser."); return; }
+  if(!("speechSynthesis" in window)){ showToast(S("speakUnsupported")); return; }
   window.speechSynthesis.cancel();
   var u=new SpeechSynthesisUtterance(text);
-  u.lang="en-US"; u.rate=0.96;
+  var ur=isUrdu();
+  u.lang=ur?"ur-PK":"en-US"; u.rate=ur?0.92:0.96;
+  try{
+    var voices=window.speechSynthesis.getVoices()||[];
+    var voice=null;
+    if(ur){
+      voice=voices.filter(function(v){ return (v.lang||"").toLowerCase().indexOf("ur")===0; })[0]||null;
+      if(!voice) voice=voices.filter(function(v){ return (v.lang||"").toLowerCase().indexOf("hi")===0; })[0]||null;
+    }else{
+      voice=voices.filter(function(v){ return (v.lang||"").toLowerCase().indexOf("en")===0; })[0]||null;
+    }
+    if(voice){ u.voice=voice; if(voice.lang) u.lang=voice.lang; }
+  }catch(e){}
   u.onstart=function(){ stageHead.classList.add("speaking"); };
   u.onend=u.onerror=function(){ stageHead.classList.remove("speaking"); };
   window.speechSynthesis.speak(u);
@@ -603,7 +1003,7 @@ function currentQ(){ return state.role.questions[state.qIndex]; }
 function startInterview(){
   state.active=true; state.finished=false; state.qIndex=0;
   state.scores=[]; state.answered=0; state.awaitingNext=false; state.seconds=0;
-  state.improvedList=[]; hideImproved();
+  state.improvedList=[]; state.answerRecords=[]; state.lastAnswer=""; state.lastResult=null; hideImproved();
   transcript.innerHTML="";
   summaryCard.classList.remove("show");
   startBtn.disabled=true; endBtn.disabled=false; skipBtn.disabled=false;
@@ -615,47 +1015,49 @@ function startInterview(){
   state.timerId=setInterval(function(){
     state.seconds++; timerPill.textContent=fmtTime(state.seconds);
   },1000);
-  addMsg("coach","Assalam o Alaikum! Welcome to your "+state.role.name+" mock interview ("+state.difficulty+" level). I will ask 5 questions. Answer confidently — you can type or use the microphone.");
+  addMsg("coach", isUrdu() ? "Assalam o Alaikum! Aap ke "+state.role.name+" mock interview ("+diffText()+" level) mein khush aamdeed. Main 5 sawal poochon ga. Aitmaad se jawab dein — aap likh bhi sakte hain aur microphone bhi istemal kar sakte hain." : "Assalam o Alaikum! Welcome to your "+state.role.name+" mock interview ("+state.difficulty+" level). I will ask 5 questions. Answer confidently — you can type or use the microphone.");
   showQuestion();
-  showToast("Interview started — good luck!");
+  showToast(isUrdu()?"Interview shuru ho gaya — best of luck!":"Interview started — good luck!");
   answerInput.focus();
 }
 
 function showQuestion(){
   var q=currentQ();
-  qTag.textContent="Question "+(state.qIndex+1)+" · "+q.tag;
-  questionText.textContent=q.q;
-  questionHint.textContent="Answer in 4 to 7 sentences. Press “Show hint” if you get stuck.";
-  questionHint.dataset.hint=q.hint;
+  qTag.textContent=(isUrdu()?"Sawal ":"Question ")+(state.qIndex+1)+" · "+tagText(q.tag);
+  questionText.textContent=qText(q);
+  questionHint.textContent=S("answerPrompt");
+  questionHint.dataset.hint=qHintText(q);
   qCount.textContent=(state.qIndex+1)+" / 5";
-  coachStatus.textContent="Listening… take your time and answer clearly.";
+  coachStatus.textContent=S("listening");
   answerInput.value=""; updateWordCount();
   hideImproved();
   state.awaitingNext=false;
   nextRow.classList.remove("show");
   sendBtn.disabled=false; answerInput.disabled=false; skipBtn.disabled=false;
-  addMsg("coach",q.q);
+  addMsg("coach",qText(q));
   updateProgress();
-  speak(q.q);
+  speak(qText(q));
 }
 
 function updateProgress(){
   var done=state.scores.length;
   progressFill.style.width=(done/5*100)+"%";
-  progressText.textContent = state.active ? ("Question "+Math.min(state.qIndex+1,5)+" of 5") : (state.finished?"Completed":"Not started");
-  answeredText.textContent=state.answered+" answered";
+  progressText.textContent = state.active
+    ? ((isUrdu()?"Sawal ":"Question ")+Math.min(state.qIndex+1,5)+(isUrdu()?" / 5":" of 5"))
+    : (state.finished?(isUrdu()?"Mukammal":"Completed"):(isUrdu()?"Shuru nahi hua":"Not started"));
+  answeredText.textContent=state.answered+(isUrdu()?" jawab diye":" answered");
   avgText.textContent = state.scores.length
-    ? "Average: "+Math.round(state.scores.reduce(function(a,b){return a+b;},0)/state.scores.length)
-    : "Average: —";
+    ? (isUrdu()?"Ausat: ":"Average: ")+Math.round(state.scores.reduce(function(a,b){return a+b;},0)/state.scores.length)
+    : (isUrdu()?"Ausat: —":"Average: —");
 }
 
 function resetFeedback(){
   scoreNum.textContent="—";
   scoreArc.style.strokeDashoffset="282.7";
-  verdict.textContent="No answer yet";
-  verdictSub.textContent="Send your first answer to see your score here.";
+  verdict.textContent=S("noAnswer");
+  verdictSub.textContent=S("noAnswerSub");
   METRICS.forEach(function(m){ metricEls[m].fill.style.width="0%"; metricEls[m].val.textContent="—"; });
-  feedbackText.innerHTML="<b>Coach note:</b> Strong answers follow a simple structure — your point, one example, and the result.";
+  feedbackText.innerHTML=S("coachNote");
 }
 
 /* ---------------- Scoring (local demo logic) ---------------- */
@@ -664,14 +1066,20 @@ function scoreAnswer(text, q){
   var words=text.trim().split(/\s+/).filter(Boolean);
   var wc=words.length;
 
-  var hits=0;
-  q.keys.forEach(function(k){ if(lower.indexOf(k.toLowerCase())!==-1) hits++; });
+  var hits=0, seenKey={};
+  var allKeys=q.keys.slice();
+  var uq=urduQ(q); if(uq && uq.keys) allKeys=allKeys.concat(uq.keys);
+  allKeys.forEach(function(k){
+    var key=k.toLowerCase();
+    if(seenKey[key]) return; seenKey[key]=true;
+    if(lower.indexOf(key)!==-1) hits++;
+  });
   var relevance=Math.min(100, 34 + hits*11);
 
   var lengthScore = wc<8?28 : wc<18?52 : wc<32?72 : wc<=90?94 : wc<=130?84 : 70;
   var clarity=Math.round(lengthScore*0.7 + Math.min(30,hits*5));
 
-  var structureWords=["first","second","because","example","for example","result","finally","then","so ","therefore","pehle","phir","is liye","misal"];
+  var structureWords=["first","second","because","example","for example","result","finally","then","so ","therefore","pehle","phir","is liye","misal","kyun ke","kyunke","misal ke tor par","akhir mein","natija","sab se pehle"];
   var sHits=0;
   structureWords.forEach(function(w){ if(lower.indexOf(w)!==-1) sHits++; });
   var sentences=(text.match(/[.!?]+/g)||[]).length;
@@ -692,6 +1100,18 @@ function scoreAnswer(text, q){
 
 function feedbackFor(result, q){
   var t=result.total, notes=[];
+  if(isUrdu()){
+    if(result.words<18) notes.push("Aap ka jawab bohat chota tha — asal misal ke saath do ya teen jumle aur shamil karein.");
+    else if(result.words>120) notes.push("Tafseel achi hai, lekin jawab ko zyada focused rakhein — interviewer ko wazeh aur darmiyani lambai ka jawab pasand aata hai.");
+    else notes.push("Jawab ki lambai achi hai — tafseel bhi hai aur baat lambi bhi nahi hui.");
+    if(result.hits>=4) notes.push("Aap ne woh ahem points shamil kiye jinhein interviewer sunna chahta hai.");
+    else if(result.hits>=2) notes.push("Aap ne kuch ahem points shamil kiye; zyada score ke liye role se mutaliq mazeed tafseel dein.");
+    else notes.push("Is sawal se mutaliq mazeed makhsoos points shamil karne ki koshish karein.");
+    if(result.metrics.Structure<55) notes.push("Yeh tartib istemal karein: pehle point, phir misal, phir natija.");
+    else notes.push("Aap ke jawab ki tartib wazeh thi aur samajhna asaan tha.");
+    var verdictUr = t>=85?"Shandar jawab! 🌟":t>=70?"Mazboot jawab 👍":t>=55?"Achi koshish — behtari jari rakhein":"Mazeed practice ki zaroorat hai";
+    return { verdict:verdictUr, text:notes.join(" "), tip:qTipText(q) };
+  }
   if(result.words<18) notes.push("Your answer was quite short — add 2–3 more sentences with a real example.");
   else if(result.words>120) notes.push("Good detail, but try to be more focused — interviewers prefer clear, medium-length answers.");
   else notes.push("Good answer length — detailed without dragging.");
@@ -701,7 +1121,7 @@ function feedbackFor(result, q){
   if(result.metrics.Structure<55) notes.push("Use a structure: point → example → result.");
   else notes.push("Your structure was clear and easy to follow.");
   var verdictText = t>=85?"Excellent answer! 🌟":t>=70?"Strong answer 👍":t>=55?"Good effort — keep improving":"Needs more practice";
-  return { verdict:verdictText, text:notes.join(" "), tip:q.tip };
+  return { verdict:verdictText, text:notes.join(" "), tip:qTipText(q) };
 }
 
 function renderFeedback(result, fb){
@@ -709,12 +1129,12 @@ function renderFeedback(result, fb){
   scoreArc.style.strokeDashoffset=(282.7*(1-result.total/100)).toFixed(1);
   scoreArc.style.stroke = result.total>=70 ? "var(--teal)" : result.total>=55 ? "var(--amber)" : "var(--rose)";
   verdict.textContent=fb.verdict;
-  verdictSub.textContent="Score for question "+(state.qIndex+1)+" · "+result.words+" words · "+state.difficulty+" level";
+  verdictSub.textContent=isUrdu() ? "Sawal "+(state.qIndex+1)+" ka score · "+result.words+" alfaz · "+diffText()+" level" : "Score for question "+(state.qIndex+1)+" · "+result.words+" words · "+state.difficulty+" level";
   METRICS.forEach(function(m){
     metricEls[m].fill.style.width=result.metrics[m]+"%";
     metricEls[m].val.textContent=result.metrics[m];
   });
-  feedbackText.innerHTML="<b>Coach feedback:</b> "+fb.text+"<br><b>Pro tip:</b> "+fb.tip;
+  feedbackText.innerHTML=(isUrdu()?"<b>Coach feedback:</b> ":"<b>Coach feedback:</b> ")+fb.text+"<br><b>Pro tip:</b> "+fb.tip;
 }
 
 
@@ -797,6 +1217,7 @@ function boostFor(q){
 }
 
 function buildImproved(raw, q){
+  if(isUrdu()) return buildImprovedUrdu(raw,q);
   var cleaned=cleanAnswer(raw);
   var text=cleaned.text, changes=cleaned.changes.slice();
   var words=raw.trim().split(/\s+/).filter(Boolean).length;
@@ -845,25 +1266,28 @@ function hideImproved(){
 function sendAnswer(){
   if(!state.active || state.awaitingNext) return;
   var text=answerInput.value.trim();
-  if(text.length<3){ showToast("Please write or speak your answer first."); answerInput.focus(); return; }
+  if(text.length<3){ showToast(isUrdu()?"Pehle apna jawab likhen ya bolen.":"Please write or speak your answer first."); answerInput.focus(); return; }
   stopListening();
   addMsg("you",text);
+  state.lastAnswer=text;
+  state.answerRecords.push({qIndex:state.qIndex,text:text});
   var q=currentQ();
   var result=scoreAnswer(text,q);
+  state.lastResult=result;
   var fb=feedbackFor(result,q);
   state.scores.push(result.total);
   state.answered++;
   renderFeedback(result,fb);
   var improved=buildImproved(text,q);
   renderImproved(improved);
-  state.improvedList.push({question:q.q, improved:improved.text});
+  state.improvedList.push({question:qText(q), improved:improved.text});
   addMsg("coach","Score: "+result.total+"/100 — "+fb.text);
   addMsg("improved",improved.text);
-  coachStatus.textContent = state.qIndex>=4 ? "Last answer recorded." : "Answer recorded. Review your feedback, then continue.";
+  coachStatus.textContent = state.qIndex>=4 ? (isUrdu()?"Aakhri jawab record ho gaya.":"Last answer recorded.") : (isUrdu()?"Jawab record ho gaya. Feedback dekhein, phir aage barhein.":"Answer recorded. Review your feedback, then continue.");
   answerInput.value=""; updateWordCount();
   answerInput.disabled=true; sendBtn.disabled=true; skipBtn.disabled=true;
   state.awaitingNext=true;
-  nextBtn.textContent = state.qIndex>=4 ? "See My Result 🎉" : "Next Question →";
+  nextBtn.textContent = state.qIndex>=4 ? (isUrdu()?"Mera Result Dekhein 🎉":"See My Result 🎉") : (isUrdu()?"Agla Sawal →":"Next Question →");
   nextRow.classList.add("show");
   updateProgress();
   nextBtn.focus();
@@ -878,7 +1302,7 @@ function nextQuestion(){
 
 function skipQuestion(){
   if(!state.active || state.awaitingNext) return;
-  addMsg("coach","Skipped. In a real interview, try a short answer instead of staying silent — even 2 sentences help.");
+  addMsg("coach", isUrdu() ? "Sawal chor diya. Asal interview mein khamosh rehne ke bajaye chota sa jawab dein — do jumle bhi madad karte hain." : "Skipped. In a real interview, try a short answer instead of staying silent — even 2 sentences help.");
   state.scores.push(0);
   updateProgress();
   if(state.qIndex>=4){ finishInterview(); return; }
@@ -886,7 +1310,7 @@ function skipQuestion(){
   showQuestion();
 }
 
-function finishInterview(){
+function finishInterview(silent){
   state.active=false; state.finished=true; state.awaitingNext=false;
   clearInterval(state.timerId);
   if("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -894,13 +1318,19 @@ function finishInterview(){
   startBtn.disabled=false; endBtn.disabled=true; skipBtn.disabled=true;
   answerInput.disabled=true; sendBtn.disabled=true;
   nextRow.classList.remove("show");
-  coachStatus.textContent="Interview complete. Well done for practicing!";
-  qTag.textContent="Completed";
-  questionText.textContent="Great effort! Your full result is below.";
-  questionHint.textContent="Practice again with another role, or repeat this one to beat your score.";
+  coachStatus.textContent=isUrdu()?"Interview mukammal ho gaya. Practice karne par shabash!":"Interview complete. Well done for practicing!";
+  qTag.textContent=isUrdu()?"Mukammal":"Completed";
+  questionText.textContent=isUrdu()?"Bohat achi koshish! Aap ka mukammal result neeche hai.":"Great effort! Your full result is below.";
+  questionHint.textContent=isUrdu()?"Kisi aur role ke saath dobara practice karein, ya apna score behtar karne ke liye yehi dobara karein.":"Practice again with another role, or repeat this one to beat your score.";
   qCount.textContent="5 / 5";
   updateProgress();
 
+  if(state.answerRecords.length){
+    state.improvedList=state.answerRecords.map(function(rec){
+      var rq=state.role.questions[rec.qIndex];
+      return {question:qText(rq), improved:buildImproved(rec.text,rq).text};
+    });
+  }
   var scored=state.scores.filter(function(s){return s>0;});
   var avg=scored.length?Math.round(scored.reduce(function(a,b){return a+b;},0)/scored.length):0;
   var best=scored.length?Math.max.apply(null,scored):0;
@@ -908,18 +1338,22 @@ function finishInterview(){
   $("sumBest").textContent=best||"—";
   $("sumAnswered").textContent=state.answered+" / 5";
   $("sumTime").textContent=fmtTime(state.seconds);
-  $("summaryTitle").textContent = avg>=75 ? "Excellent performance! 🌟" : avg>=55 ? "Interview complete — good progress 🎉" : "Interview complete — keep practicing 💪";
-  $("summaryText").textContent="Role: "+state.role.name+" · Level: "+state.difficulty+" · Average score "+avg+"/100 across "+state.answered+" answered question"+(state.answered===1?"":"s")+".";
+  $("summaryTitle").textContent = isUrdu()
+    ? (avg>=75 ? "Shandar performance! 🌟" : avg>=55 ? "Interview mukammal — achi paish raft 🎉" : "Interview mukammal — practice jari rakhein 💪")
+    : (avg>=75 ? "Excellent performance! 🌟" : avg>=55 ? "Interview complete — good progress 🎉" : "Interview complete — keep practicing 💪");
+  $("summaryText").textContent = isUrdu()
+    ? "Role: "+state.role.name+" · Level: "+diffText()+" · "+state.answered+" jawabon par ausat score "+avg+"/100."
+    : "Role: "+state.role.name+" · Level: "+state.difficulty+" · Average score "+avg+"/100 across "+state.answered+" answered question"+(state.answered===1?"":"s")+".";
 
   var strengths=[], improve=[];
-  if(avg>=70) strengths.push("Overall answers were confident and relevant to the role.");
-  if(best>=80) strengths.push("Your best answer scored "+best+"/100 — that is interview-ready quality.");
-  if(state.answered===5) strengths.push("You answered every question without skipping.");
-  if(strengths.length<2) strengths.push("You completed a full practice session — consistency builds confidence.");
-  if(avg<75) improve.push("Add one real example (project, study, or experience) to every answer.");
-  if(state.answered<5) improve.push("Avoid skipping — a short honest answer always beats silence.");
-  improve.push("Practice speaking answers aloud for 1 minute each, daily.");
-  improve.push("End answers with a result or what you learned.");
+  if(avg>=70) strengths.push(isUrdu()?"Majmooi tor par jawab pur aitmaad aur role se mutaliq thay.":"Overall answers were confident and relevant to the role.");
+  if(best>=80) strengths.push(isUrdu()?"Aap ke behtareen jawab ka score "+best+"/100 tha — yeh interview ke liye tayyar quality hai.":"Your best answer scored "+best+"/100 — that is interview-ready quality.");
+  if(state.answered===5) strengths.push(isUrdu()?"Aap ne koi sawal chore baghair har sawal ka jawab diya.":"You answered every question without skipping.");
+  if(strengths.length<2) strengths.push(isUrdu()?"Aap ne mukammal practice session kiya — pabandi se aitmaad banta hai.":"You completed a full practice session — consistency builds confidence.");
+  if(avg<75) improve.push(isUrdu()?"Har jawab mein ek asal misal (project, taleem ya tajurba) shamil karein.":"Add one real example (project, study, or experience) to every answer.");
+  if(state.answered<5) improve.push(isUrdu()?"Sawal chorne se bachein — chota imandaar jawab khamoshi se hamesha behtar hai.":"Avoid skipping — a short honest answer always beats silence.");
+  improve.push(isUrdu()?"Roz har jawab ko 1 minute buland awaz mein bolne ki practice karein.":"Practice speaking answers aloud for 1 minute each, daily.");
+  improve.push(isUrdu()?"Jawab ka ikhtitam natije ya seekhi hui baat par karein.":"End answers with a result or what you learned.");
 
   $("strengthsList").innerHTML=strengths.map(function(s){return "<li>"+s+"</li>";}).join("");
   $("improveList").innerHTML=improve.map(function(s){return "<li>"+s+"</li>";}).join("");
@@ -933,8 +1367,10 @@ function finishInterview(){
   });
   review.classList.toggle("show", state.improvedList.length>0);
   summaryCard.classList.add("show");
-  summaryCard.scrollIntoView({behavior:"smooth",block:"start"});
-  showToast("Interview complete — average score "+avg+"/100");
+  if(!silent){
+    summaryCard.scrollIntoView({behavior:"smooth",block:"start"});
+    showToast(isUrdu()?"Interview mukammal — ausat score "+avg+"/100":"Interview complete — average score "+avg+"/100");
+  }
 }
 
 function endEarly(){
@@ -943,8 +1379,8 @@ function endEarly(){
     state.active=false; clearInterval(state.timerId);
     startBtn.disabled=false; endBtn.disabled=true; skipBtn.disabled=true;
     answerInput.disabled=true; sendBtn.disabled=true;
-    coachStatus.textContent="Interview ended. Press Start whenever you are ready.";
-    showToast("Interview ended.");
+    coachStatus.textContent=isUrdu()?"Interview khatam ho gaya. Jab tayyar hon Start dabayein.":"Interview ended. Press Start whenever you are ready.";
+    showToast(isUrdu()?"Interview khatam ho gaya.":"Interview ended.");
     return;
   }
   finishInterview();
@@ -955,15 +1391,15 @@ function stopListening(){
   if(state.recognition && state.listening){ try{ state.recognition.stop(); }catch(e){} }
   state.listening=false;
   micBtn.classList.remove("listening");
-  micStatus.textContent="Mic: tap the microphone to speak your answer";
+  micStatus.textContent=S("micDefault");
 }
 micBtn.addEventListener("click",function(){
-  if(!state.active){ showToast("Start the interview first, then use the microphone."); return; }
+  if(!state.active){ showToast(isUrdu()?"Pehle interview shuru karein, phir microphone istemal karein.":"Start the interview first, then use the microphone."); return; }
   if(state.listening){ stopListening(); return; }
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){
-    micStatus.textContent="Mic is not supported in this browser — please type your answer.";
-    showToast("Voice input is not supported here. Typing works great too.");
+    micStatus.textContent=isUrdu()?"Is browser mein mic supported nahi hai — baraye meharbani jawab likhen.":"Mic is not supported in this browser — please type your answer.";
+    showToast(isUrdu()?"Yahan voice input supported nahi hai. Likh kar jawab dena bhi behtareen hai.":"Voice input is not supported here. Typing works great too.");
     return;
   }
   var rec=new SR();
@@ -973,7 +1409,7 @@ micBtn.addEventListener("click",function(){
   rec.onstart=function(){
     state.listening=true;
     micBtn.classList.add("listening");
-    micStatus.textContent="🎙 Listening… speak now. Tap mic again to stop.";
+    micStatus.textContent=isUrdu()?"🎙 Sun raha hoon… ab bolein. Rokne ke liye mic dobara dabayein.":"🎙 Listening… speak now. Tap mic again to stop.";
   };
   rec.onresult=function(ev){
     var finalText="", interim="";
@@ -989,18 +1425,18 @@ micBtn.addEventListener("click",function(){
   rec.onerror=function(ev){
     stopListening();
     micStatus.textContent = ev.error==="not-allowed"
-      ? "Microphone permission was blocked — allow it in browser settings, or type your answer."
-      : "Could not hear clearly — please try again or type your answer.";
+      ? (isUrdu()?"Microphone ki ijazat band hai — browser settings mein ijazat dein, ya jawab likhen.":"Microphone permission was blocked — allow it in browser settings, or type your answer.")
+      : (isUrdu()?"Awaz wazeh nahi suni — dobara koshish karein ya jawab likhen.":"Could not hear clearly — please try again or type your answer.");
   };
   rec.onend=function(){ stopListening(); answerInput.dataset.base=answerInput.value; };
   answerInput.dataset.base=answerInput.value;
-  try{ rec.start(); }catch(e){ showToast("Microphone could not start. Please type your answer."); }
+  try{ rec.start(); }catch(e){ showToast(isUrdu()?"Microphone shuru nahi ho saka. Baraye meharbani jawab likhen.":"Microphone could not start. Please type your answer."); }
 });
 
 /* ---------------- Wire up ---------------- */
 function updateWordCount(){
   var wc=answerInput.value.trim()?answerInput.value.trim().split(/\s+/).length:0;
-  wordCount.textContent=wc+" word"+(wc===1?"":"s")+(wc>=30&&wc<=110?" · good length ✓":"");
+  wordCount.textContent=isUrdu() ? wc+" alfaz"+(wc>=30&&wc<=110?" · achi lambai ✓":"") : wc+" word"+(wc===1?"":"s")+(wc>=30&&wc<=110?" · good length ✓":"");
 }
 answerInput.addEventListener("input",updateWordCount);
 answerInput.addEventListener("keydown",function(e){
@@ -1021,7 +1457,7 @@ $("speakImprovedBtn").addEventListener("click",function(){
 });
 $("copyImprovedBtn").addEventListener("click",function(){
   if(!state.lastImproved) return;
-  function done(){ showToast("Improved answer copied — paste it anywhere to practice."); }
+  function done(){ showToast(isUrdu()?"Behtar jawab copy ho gaya — practice ke liye kahin bhi paste karein.":"Improved answer copied — paste it anywhere to practice."); }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(state.lastImproved).then(done,function(){ fallbackCopy(); });
   }else{ fallbackCopy(); }
@@ -1030,7 +1466,7 @@ $("copyImprovedBtn").addEventListener("click",function(){
     ta.value=state.lastImproved; ta.style.position="fixed"; ta.style.opacity="0";
     document.body.appendChild(ta); ta.select();
     try{ document.execCommand("copy"); done(); }
-    catch(e){ showToast("Copy was blocked here — long-press the answer text to copy it."); }
+    catch(e){ showToast(isUrdu()?"Yahan copy band hai — jawab ke text ko dair tak dabaa kar copy karein.":"Copy was blocked here — long-press the answer text to copy it."); }
     ta.remove();
   }
 });
@@ -1038,10 +1474,16 @@ $("hintBtn").addEventListener("click",function(){
   if(state.active && questionHint.dataset.hint){
     questionHint.textContent="Hint: "+questionHint.dataset.hint;
   }else{
-    showToast("Start the interview to get hints for each question.");
+    showToast(isUrdu()?"Har sawal ka hint lene ke liye interview shuru karein.":"Start the interview to get hints for each question.");
   }
 });
-updateProgress();
+if("speechSynthesis" in window){
+  try{ window.speechSynthesis.getVoices(); }catch(e){}
+  if(window.speechSynthesis.onvoiceschanged!==undefined){
+    window.speechSynthesis.onvoiceschanged=function(){};
+  }
+}
+applyLanguage(false);
 })();
 </script>
 </body>
