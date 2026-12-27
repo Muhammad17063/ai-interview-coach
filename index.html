@@ -161,6 +161,23 @@ textarea::placeholder{color:var(--muted2)}
 .metric-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#0d9488,var(--teal));transition:width .7s ease}
 .feedback-text{margin-top:18px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.28);border-radius:16px;padding:15px 16px;font-size:13.5px;line-height:1.65;color:#fde68a}
 .feedback-text b{color:var(--amber)}
+.improved-box{display:none;margin-top:16px;background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.38);border-radius:16px;padding:16px}
+.improved-box.show{display:block}
+.improved-box h4{margin:0 0 4px;font-family:Sora,sans-serif;font-size:14.5px;color:var(--teal)}
+.improved-box .improved-sub{margin:0 0 11px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.improved-text{margin:0;font-size:15px;line-height:1.65;font-weight:600;color:var(--text)}
+.improved-changes{margin:11px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.improved-changes li{font-size:12.5px;color:var(--muted);line-height:1.5;padding-left:18px;position:relative}
+.improved-changes li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+.improved-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.msg.improved{background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.42);border-bottom-left-radius:5px;justify-self:start}
+.msg.improved small{color:var(--teal)}
+.improved-review{display:none;margin-top:24px}
+.improved-review.show{display:block}
+.improved-review h4{margin:0 0 12px;font-size:15px;font-family:Sora,sans-serif}
+.review-item{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.review-item b{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.review-item p{margin:0;font-size:14.5px;line-height:1.65}
 .tips{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .tips li{display:flex;gap:10px;font-size:13.5px;line-height:1.55;color:var(--muted)}
 .tips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none;margin-top:7px}
@@ -212,7 +229,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
   <section class="hero">
     <div>
       <h2>Walk into your next interview <em>fully prepared.</em></h2>
-      <p>Choose your role, answer real interview questions by typing or speaking, and get a score with clear feedback after every answer.</p>
+      <p>Choose your role, answer real interview questions by typing or speaking, and get a score, clear feedback, and an improved version of your answer after every reply.</p>
     </div>
     <div class="hero-stats">
       <div class="stat"><b>4</b><span>Role tracks</span></div>
@@ -291,7 +308,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
           <button class="icon-btn" id="micBtn" type="button" aria-label="Answer with your voice" title="Answer with your voice">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg>
           </button>
-          <textarea id="answerInput" rows="2" placeholder="Type your answer here… then press Send" disabled></textarea>
+          <textarea id="answerInput" rows="2" placeholder="Type your answer…" disabled></textarea>
           <button class="send-btn" id="sendBtn" type="button" disabled>
             Send
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
@@ -329,6 +346,17 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
 
       <div class="feedback-text" id="feedbackText"><b>Coach note:</b> Strong answers follow a simple structure — your point, one example, and the result. Keep answers focused and confident.</div>
 
+      <div class="improved-box" id="improvedBox" aria-live="polite">
+        <h4>✨ Improved Answer</h4>
+        <p class="improved-sub">Your answer, corrected and polished — same meaning, better English. Read it aloud and say it like this.</p>
+        <p class="improved-text" id="improvedText"></p>
+        <ul class="improved-changes" id="improvedChanges"></ul>
+        <div class="improved-actions">
+          <button class="chip-btn" id="speakImprovedBtn" type="button">🔊 Listen</button>
+          <button class="chip-btn" id="copyImprovedBtn" type="button">📋 Copy answer</button>
+        </div>
+      </div>
+
       <ul class="tips" id="tipsList">
         <li>Speak slowly and finish your sentences.</li>
         <li>Mention real projects, tools, or results with numbers.</li>
@@ -350,6 +378,10 @@ footer{max-width:1280px;margin:0 auto;padding:0 20px 30px;color:var(--muted2);fo
     <div class="summary-cols">
       <div><h4>What went well</h4><ul class="good" id="strengthsList"></ul></div>
       <div><h4>Focus next time</h4><ul class="improve" id="improveList"></ul></div>
+    </div>
+    <div class="improved-review" id="improvedReview">
+      <h4>✨ Your improved answers — practice these aloud</h4>
+      <div id="improvedReviewList"></div>
     </div>
     <button class="btn btn-primary" id="restartBtn" type="button">Practice Again</button>
   </section>
@@ -472,7 +504,8 @@ var METRICS = ["Confidence","Clarity","Structure","Relevance"];
 var state = {
   role: ROLES[0], difficulty:"Medium", language:"English",
   active:false, finished:false, qIndex:0, scores:[], answered:0,
-  awaitingNext:false, seconds:0, timerId:null, recognition:null, listening:false
+  awaitingNext:false, seconds:0, timerId:null, recognition:null, listening:false,
+  lastImproved:"", improvedList:[]
 };
 
 /* ---------------- Elements ---------------- */
@@ -487,7 +520,9 @@ var roleList=$("roleList"), startBtn=$("startBtn"), endBtn=$("endBtn"),
     answeredText=$("answeredText"), avgText=$("avgText"), timerPill=$("timerPill"),
     scoreNum=$("scoreNum"), scoreArc=$("scoreArc"), verdict=$("verdict"),
     verdictSub=$("verdictSub"), feedbackText=$("feedbackText"), tipsList=$("tipsList"),
-    summaryCard=$("summaryCard"), toast=$("toast");
+    summaryCard=$("summaryCard"), toast=$("toast"),
+    improvedBox=$("improvedBox"), improvedText=$("improvedText"),
+    improvedChanges=$("improvedChanges");
 
 /* ---------------- Roles UI ---------------- */
 ROLES.forEach(function(role){
@@ -518,8 +553,8 @@ segWire("difficultySeg","data-diff",function(v){ state.difficulty=v; });
 segWire("langSeg","data-lang",function(v){
   state.language=v;
   answerInput.placeholder = v==="Roman Urdu"
-    ? "Apna jawab yahan likhen… phir Send dabayen"
-    : "Type your answer here… then press Send";
+    ? "Apna jawab likhen…"
+    : "Type your answer…";
 });
 
 /* ---------------- Metrics UI ---------------- */
@@ -545,9 +580,9 @@ function fmtTime(s){
 function addMsg(who, text){
   var empty=$("emptyNote"); if(empty) empty.remove();
   var d=document.createElement("div");
-  d.className="msg "+(who==="you"?"you":"coach");
+  d.className="msg "+(who==="you"?"you":who==="improved"?"improved":"coach");
   var label=document.createElement("small");
-  label.textContent = who==="you" ? "You" : "Coach";
+  label.textContent = who==="you" ? "You" : who==="improved" ? "✨ Improved Answer — say it like this" : "Coach";
   d.appendChild(label);
   d.appendChild(document.createTextNode(text));
   transcript.appendChild(d);
@@ -568,6 +603,7 @@ function currentQ(){ return state.role.questions[state.qIndex]; }
 function startInterview(){
   state.active=true; state.finished=false; state.qIndex=0;
   state.scores=[]; state.answered=0; state.awaitingNext=false; state.seconds=0;
+  state.improvedList=[]; hideImproved();
   transcript.innerHTML="";
   summaryCard.classList.remove("show");
   startBtn.disabled=true; endBtn.disabled=false; skipBtn.disabled=false;
@@ -594,6 +630,7 @@ function showQuestion(){
   qCount.textContent=(state.qIndex+1)+" / 5";
   coachStatus.textContent="Listening… take your time and answer clearly.";
   answerInput.value=""; updateWordCount();
+  hideImproved();
   state.awaitingNext=false;
   nextRow.classList.remove("show");
   sendBtn.disabled=false; answerInput.disabled=false; skipBtn.disabled=false;
@@ -680,6 +717,130 @@ function renderFeedback(result, fb){
   feedbackText.innerHTML="<b>Coach feedback:</b> "+fb.text+"<br><b>Pro tip:</b> "+fb.tip;
 }
 
+
+/* ---------------- Improved answer (local demo logic) ----------------
+   Takes the candidate's own answer, fixes common grammar mistakes,
+   splits long sentences, and — when the answer is very short — adds
+   one supporting detail so it sounds complete. Same meaning, better
+   English. A full AI version would rewrite with a language model. */
+function cleanAnswer(raw){
+  var changes=[];
+  var t=" "+raw.trim().replace(/\s+/g," ")+" ";
+  function fix(re, replacement, note){
+    if(re.test(t)){ t=t.replace(re,replacement); if(note && changes.indexOf(note)===-1) changes.push(note); }
+  }
+  fix(/\b(um+|uh+|erm+)\b[,.]?\s*/gi," ","Removed filler words (um / uh).");
+  fix(/\bmy self\b/gi,"myself","Corrected “my self” to “myself”.");
+  fix(/\bi am\b/g,"I am"); fix(/\bi'm\b/gi,"I'm"); fix(/\bi have\b/g,"I have");
+  fix(/\bi\b/g,"I","Capitalised “I”.");
+  fix(/\bdont\b/gi,"don't"); fix(/\bcant\b/gi,"can't"); fix(/\bwont\b/gi,"won't");
+  fix(/\bhave an experience\b/gi,"have experience","Corrected “have an experience” to “have experience”.");
+  fix(/\ban experience in\b/gi,"experience in","Corrected “an experience” to “experience”.");
+  fix(/\bexperience of\b/gi,"experience in");
+  fix(/\bi have done (my )?bs\b/gi,"I have completed my BS","Improved “I have done BS” to “I have completed my BS”.");
+  fix(/\bcompleted bs\b/gi,"completed my BS");
+  fix(/\bbs computer science\b/gi,"BS in Computer Science");
+  fix(/\bbs in computer science\b/gi,"BS in Computer Science");
+  fix(/\bcomputer science degree\b/gi,"degree in Computer Science");
+  fix(/\bgood in\b/gi,"good at","Corrected “good in” to “good at”.");
+  fix(/\binterested to\b/gi,"interested in","Corrected “interested to” to “interested in”.");
+  fix(/\bworked in a project\b/gi,"worked on a project","Corrected “worked in a project” to “worked on a project”.");
+  fix(/\bfrom bahawalpur\b/gi,"from Bahawalpur");
+  fix(/\b artificial intelligence \(ai\)\b/gi," Artificial Intelligence (AI)");
+  /* Split a long “… and I …” sentence into two clear sentences. */
+  if(/ and I /.test(t) && t.trim().split(/\s+/).length<=40){
+    t=t.replace(/ and I /g,". I ");
+    changes.push("Split one long sentence into two clear sentences.");
+  }
+  t=t.trim().replace(/\s+([,.!?])/g,"$1").replace(/([.!?])(\S)/g,"$1 $2");
+  /* Capitalise the first letter of every sentence. */
+  t=t.replace(/(^\s*[a-z])|([.!?]\s+[a-z])/g,function(m){ return m.toUpperCase(); });
+  if(t && !/[.!?]$/.test(t)){ t+="."; changes.push("Added a full stop at the end."); }
+  return { text:t, changes:changes };
+}
+
+function boostFor(q){
+  var text=(q.q+" "+q.tag).toLowerCase();
+  if(text.indexOf("machine learning and deep learning")!==-1)
+    return "For example, machine learning works well with structured data, while deep learning is powerful for images and speech.";
+  if(text.indexOf("overfitting")!==-1 || text.indexOf("training accuracy")!==-1)
+    return "I would first check the data and validation process, then apply the fix step by step and test again.";
+  if(text.indexOf("next two years")!==-1)
+    return "My goal is to become a skilled professional who can build useful, real-world solutions.";
+  if(text.indexOf("html, css")!==-1)
+    return "Together, they create websites that are structured, attractive, and interactive.";
+  if(text.indexOf("broken on mobile")!==-1)
+    return "I would test the fix on different screen sizes to make sure it works everywhere.";
+  if(text.indexOf("deadline")!==-1)
+    return "I believe early communication and a clear plan are the best way to meet a deadline.";
+  if(text.indexOf("panic")!==-1)
+    return "This way, help can reach the right place quickly and the caller feels safe until it arrives.";
+  if(text.indexOf("angry caller")!==-1)
+    return "My goal is to solve the caller\u2019s problem while keeping the conversation respectful and under control.";
+  if(text.indexOf("typing")!==-1 || text.indexOf("record systems")!==-1)
+    return "I can learn new systems quickly and I always focus on speed with accuracy.";
+  if(text.indexOf("night shifts")!==-1)
+    return "I understand this duty is a serious responsibility, and I am fully committed to it.";
+  if(text.indexOf("strength")!==-1)
+    return "I prove this through my projects, where I complete my work with discipline and consistency.";
+  if(text.indexOf("weakness")!==-1)
+    return "I am improving it step by step through daily practice, and I can already see progress.";
+  if(text.indexOf("hire you")!==-1)
+    return "I will bring dedication, quick learning, and a positive attitude to your team.";
+  if(text.indexOf("questions for us")!==-1)
+    return "I would also like to know about the training and growth opportunities in this role.";
+  if(text.indexOf("project")!==-1 || text.indexOf("website you built")!==-1)
+    return "Through this work, I improved my problem-solving skills and learned how to build a complete solution.";
+  if(q.tag==="Introduction")
+    return "I am eager to apply my skills, learn from experienced mentors, and contribute to real work.";
+  return "I will keep learning, stay disciplined, and give my best in this role.";
+}
+
+function buildImproved(raw, q){
+  var cleaned=cleanAnswer(raw);
+  var text=cleaned.text, changes=cleaned.changes.slice();
+  var words=raw.trim().split(/\s+/).filter(Boolean).length;
+
+  /* Zahid's own introduction: expand it into the polished version
+     with his full name, degree and projects. */
+  if(q.tag==="Introduction" && /zahid/i.test(raw)){
+    if(state.role.id==="web"){
+      text="My name is Muhammad Zahid Iqbal. I have completed my BS in Computer Science, and I build websites using HTML, CSS, and JavaScript. I have deployed live projects and I am eager to grow as a web developer.";
+    }else if(state.role.id==="psca"){
+      text="My name is Muhammad Zahid Iqbal, and I am from Bahawalpur. I have completed my BS in Computer Science. I want to join this job to serve the public with discipline, clear communication, and responsibility.";
+    }else{
+      text="My name is Muhammad Zahid Iqbal. I have completed my BS in Computer Science and I am learning AI, with projects like an AI Voice Call Agent and Grammar Correction.";
+    }
+    changes.push("Added your full name, degree, and project examples to make the introduction complete.");
+    return { text:text, changes:changes };
+  }
+
+  /* Short answers get one supporting sentence so they sound complete;
+     longer answers keep the candidate's own words, only corrected. */
+  if(words<28){
+    var boost=boostFor(q);
+    if(text.toLowerCase().indexOf(boost.slice(0,24).toLowerCase())===-1){
+      text=text.replace(/[.!?]?$/,".")+" "+boost;
+      changes.push("Added one supporting detail so the answer sounds complete.");
+    }
+  }
+  if(!changes.length) changes.push("Your English was already clear — kept your words and polished the flow.");
+  return { text:text, changes:changes.slice(0,4) };
+}
+
+function renderImproved(improved){
+  state.lastImproved=improved.text;
+  improvedText.textContent=improved.text;
+  improvedChanges.innerHTML=improved.changes.map(function(c){
+    var li=document.createElement("li"); li.textContent=c; return li.outerHTML;
+  }).join("");
+  improvedBox.classList.add("show");
+}
+function hideImproved(){
+  improvedBox.classList.remove("show");
+  state.lastImproved="";
+}
+
 /* ---------------- Send / Next / Skip / End ---------------- */
 function sendAnswer(){
   if(!state.active || state.awaitingNext) return;
@@ -693,7 +854,11 @@ function sendAnswer(){
   state.scores.push(result.total);
   state.answered++;
   renderFeedback(result,fb);
+  var improved=buildImproved(text,q);
+  renderImproved(improved);
+  state.improvedList.push({question:q.q, improved:improved.text});
   addMsg("coach","Score: "+result.total+"/100 — "+fb.text);
+  addMsg("improved",improved.text);
   coachStatus.textContent = state.qIndex>=4 ? "Last answer recorded." : "Answer recorded. Review your feedback, then continue.";
   answerInput.value=""; updateWordCount();
   answerInput.disabled=true; sendBtn.disabled=true; skipBtn.disabled=true;
@@ -758,6 +923,15 @@ function finishInterview(){
 
   $("strengthsList").innerHTML=strengths.map(function(s){return "<li>"+s+"</li>";}).join("");
   $("improveList").innerHTML=improve.map(function(s){return "<li>"+s+"</li>";}).join("");
+  var review=$("improvedReview"), reviewList=$("improvedReviewList");
+  reviewList.innerHTML="";
+  state.improvedList.forEach(function(item,i){
+    var d=document.createElement("div"); d.className="review-item";
+    var b=document.createElement("b"); b.textContent="Q"+(i+1)+". "+item.question;
+    var p=document.createElement("p"); p.textContent=item.improved;
+    d.appendChild(b); d.appendChild(p); reviewList.appendChild(d);
+  });
+  review.classList.toggle("show", state.improvedList.length>0);
   summaryCard.classList.add("show");
   summaryCard.scrollIntoView({behavior:"smooth",block:"start"});
   showToast("Interview complete — average score "+avg+"/100");
@@ -842,6 +1016,24 @@ $("restartBtn").addEventListener("click",function(){
   startInterview();
 });
 $("speakBtn").addEventListener("click",function(){ speak(questionText.textContent); });
+$("speakImprovedBtn").addEventListener("click",function(){
+  if(state.lastImproved) speak(state.lastImproved);
+});
+$("copyImprovedBtn").addEventListener("click",function(){
+  if(!state.lastImproved) return;
+  function done(){ showToast("Improved answer copied — paste it anywhere to practice."); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(state.lastImproved).then(done,function(){ fallbackCopy(); });
+  }else{ fallbackCopy(); }
+  function fallbackCopy(){
+    var ta=document.createElement("textarea");
+    ta.value=state.lastImproved; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ showToast("Copy was blocked here — long-press the answer text to copy it."); }
+    ta.remove();
+  }
+});
 $("hintBtn").addEventListener("click",function(){
   if(state.active && questionHint.dataset.hint){
     questionHint.textContent="Hint: "+questionHint.dataset.hint;
